@@ -52,20 +52,6 @@ tags:
             self.length += 1;
         }
 
-        // v1, refined into actual pop after re-discovered map
-        pub fn popv1(&mut self) -> Option<T> {
-            let current_head = self.head.take();
-            match current_head {
-                None => None,
-                Some(node) => {
-                    self.length -= 1;
-                    let new_head = node.next;
-                    self.head = new_head;
-                    Some(node.value)
-                }
-            }
-        }
-
         pub fn pop(&mut self) -> Option<T> {
             self.head.take().map(|node| {
                 self.length -= 1;
@@ -78,7 +64,6 @@ tags:
             self.head.as_ref().map(|h| &h.value)
         }
 
-        #[must_use]
         pub fn rev(self) -> Stack<T> {
             let mut result: Stack<T> = Stack::new();
             let mut current_node = self.head;
