@@ -1,4 +1,4 @@
-name: ci 
+name: ci
 on:
   push:
     branches:
@@ -7,21 +7,9 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
-      - uses: actions/setup-python@v2
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v7
         with:
-          python-version: 3.x
-      - name: Install Poetry
-        run: |
-          curl -sSL https://install.python-poetry.org | python3 -
-          echo "$HOME/.local/bin" >> $GITHUB_PATH
-
-      - name: Configure Poetry
-        run: |
-          poetry config virtualenvs.create false
-
-      - name: Install dependencies
-        run: poetry install --no-interaction --no-root
-
-      - name: Deploy with mkdocs
-        run: mkdocs gh-deploy --force
+          python-version: "3.14"
+      - name: Deploy with MkDocs
+        run: uv run --locked mkdocs gh-deploy --force
